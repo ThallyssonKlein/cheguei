@@ -4,7 +4,7 @@ Avisos que disparam quando você chega num endereço. Cada aviso tem título, me
 
 Feito em React Native (sem Expo), com um módulo nativo próprio em Kotlin.
 
-> **Só Android por enquanto.** O iOS ainda não foi implementado: o app abre e informa que a plataforma não é suportada.
+> **Só Android por enquanto.** O iOS não foi implementado nem compilado; o código só prevê uma mensagem de plataforma não suportada.
 
 ## Como funciona
 
@@ -44,7 +44,7 @@ O app pede, em etapas:
 - O aviso dispara **na próxima chegada**. Se você já estiver no local ao criar o aviso, ele só dispara depois que você sair e voltar.
 - O Android pode atrasar a detecção em alguns minutos para poupar bateria. Raios a partir de 100 a 150 m são mais confiáveis.
 - Máximo de 100 avisos ativos (limite do Android).
-- Se você desligar a localização do aparelho ou forçar a parada do app, abra o Cheguei de novo para reativar os avisos.
+- Desligar a localização do aparelho ou forçar a parada do app remove as geofences. Depois disso, abra o Cheguei; para garantir, desligue e ligue a chave de cada aviso.
 - Alguns fabricantes restringem apps em segundo plano. Se os avisos falharem, libere o app da otimização de bateria.
 
 ## Testando no emulador
