@@ -6,6 +6,22 @@ Feito em React Native (sem Expo), com um módulo nativo próprio em Kotlin.
 
 > **Só Android por enquanto.** O iOS não foi implementado nem compilado; o código só prevê uma mensagem de plataforma não suportada.
 
+## Telas
+
+Capturas no emulador (Android 14), com dados fictícios.
+
+| Primeira abertura | Busca de endereço | Local escolhido | Lista de avisos |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-inicio.png" width="200" alt="Tela inicial pedindo a permissão de localização"> | <img src="docs/screenshots/02-busca.png" width="200" alt="Formulário de novo aviso com o resultado da busca de endereço"> | <img src="docs/screenshots/03-local-escolhido.png" width="200" alt="Formulário com o local escolhido e as coordenadas"> | <img src="docs/screenshots/04-lista.png" width="200" alt="Lista com um aviso ativo e um pausado"> |
+
+Ao se aproximar do local:
+
+<img src="docs/screenshots/05-notificacao-perto.png" width="420" alt="Notificação Você está perto, conferindo a chegada">
+
+Ao chegar:
+
+<img src="docs/screenshots/06-notificacao-chegada.png" width="420" alt="Notificação de chegada com o título e a mensagem do aviso">
+
 ## Como funciona
 
 - A detecção tem duas etapas:
