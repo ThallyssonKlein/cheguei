@@ -92,3 +92,7 @@ npm test
 | `App.tsx`, `src/` | Telas e permissões |
 | `specs/NativeCheguei.ts` | Contrato do módulo nativo |
 | `android/app/src/main/java/com/thallyssonklein/cheguei/geo/` | Geofencing, rastreio da chegada, armazenamento e notificações |
+
+## Licença
+
+[MIT](LICENSE)
