@@ -1,6 +1,6 @@
 # Cheguei
 
-Avisos que disparam quando você chega num endereço. Cada aviso tem título, mensagem, endereço e raio. Quando o GPS detecta a chegada, o celular mostra uma notificação, mesmo com o app fechado.
+Avisos que disparam quando você chega num endereço. Cada aviso tem título, mensagem e endereço. Quando o GPS detecta a chegada ao local, o celular mostra uma notificação, mesmo com o app fechado.
 
 Feito em React Native (sem Expo), com um módulo nativo próprio em Kotlin.
 
@@ -8,7 +8,9 @@ Feito em React Native (sem Expo), com um módulo nativo próprio em Kotlin.
 
 ## Como funciona
 
-- O geofencing é do próprio Android (`GeofencingClient`). O app não rastreia o GPS por conta própria.
+- A detecção tem duas etapas:
+  1. O geofencing do próprio Android (`GeofencingClient`) acorda o app a cerca de 200 m do local. Até aí o app não rastreia nada.
+  2. Um serviço em primeiro plano acompanha o GPS com alta precisão e avisa quando você está a até 30 m do ponto. Enquanto isso, aparece uma notificação discreta "Você está perto".
 - A notificação é local, criada no aparelho. Não há servidor nem serviço de push.
 - A busca de endereço usa o `Geocoder` do Android, sem chave de API.
 - Os avisos ficam só no aparelho.
@@ -41,8 +43,11 @@ O app pede, em etapas:
 
 ## Limitações
 
-- O aviso dispara **na próxima chegada**. Se você já estiver no local ao criar o aviso, ele só dispara depois que você sair e voltar.
-- O Android pode atrasar a detecção em alguns minutos para poupar bateria. Raios a partir de 100 a 150 m são mais confiáveis.
+- "No local" significa até cerca de 30 m: o GPS não garante mais que isso. Dentro de prédios, onde o erro é maior, o aviso pode não disparar.
+- O ponto de um endereço digitado vem do `Geocoder` e pode não cair na porta. "Usar minha localização atual", estando no local, é mais preciso.
+- Você precisa vir de fora dos 200 m. Se já estiver nessa área ao criar o aviso, ou ficar nela por mais de 15 minutos sem chegar ao ponto, o aviso só dispara depois de sair e voltar.
+- O Android pode demorar alguns minutos para perceber a aproximação. Quem só passa pelo local pode não ser avisado.
+- Depois de reiniciar o celular, os avisos só voltam após o primeiro desbloqueio de tela.
 - Máximo de 100 avisos ativos (limite do Android).
 - Desligar a localização do aparelho ou forçar a parada do app remove as geofences. Depois disso, abra o Cheguei; para garantir, desligue e ligue a chave de cada aviso.
 - Alguns fabricantes restringem apps em segundo plano. Se os avisos falharem, libere o app da otimização de bateria.
@@ -70,4 +75,4 @@ npm test
 | --- | --- |
 | `App.tsx`, `src/` | Telas e permissões |
 | `specs/NativeCheguei.ts` | Contrato do módulo nativo |
-| `android/app/src/main/java/com/thallyssonklein/cheguei/geo/` | Geofencing, armazenamento e notificações |
+| `android/app/src/main/java/com/thallyssonklein/cheguei/geo/` | Geofencing, rastreio da chegada, armazenamento e notificações |

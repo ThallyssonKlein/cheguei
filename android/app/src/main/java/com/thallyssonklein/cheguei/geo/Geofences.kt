@@ -16,6 +16,12 @@ import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 
 object Geofences {
+  /**
+   * Raio que acorda o app. Não é onde o aviso dispara (ver ArrivalService): é grande para
+   * o Android detectar a aproximação mesmo com poucas leituras em segundo plano.
+   */
+  private const val APPROACH_METERS = 200f
+
   /** Limite do Android por aplicativo. */
   const val MAX_ACTIVE = 100
 
@@ -45,9 +51,11 @@ object Geofences {
       reminders.map {
         Geofence.Builder()
           .setRequestId(it.id)
-          .setCircularRegion(it.latitude, it.longitude, it.radius.toFloat())
+          .setCircularRegion(it.latitude, it.longitude, APPROACH_METERS)
           .setExpirationDuration(Geofence.NEVER_EXPIRE)
-          .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER)
+          .setTransitionTypes(
+            Geofence.GEOFENCE_TRANSITION_ENTER or Geofence.GEOFENCE_TRANSITION_EXIT,
+          )
           .build()
       }
     // Sem gatilho inicial: só avisa quando a pessoa chega, não se ela já está lá.

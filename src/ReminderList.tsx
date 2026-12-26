@@ -21,7 +21,7 @@ function status(reminder: Reminder): string {
     return 'Pausado';
   }
   return reminder.armed
-    ? 'Ativo: avisa na próxima vez que você chegar'
+    ? 'Ativo: avisa quando você chegar ao local'
     : 'Não está ativo. Confira as permissões e a localização.';
 }
 
@@ -89,9 +89,7 @@ export function ReminderList(props: Props) {
               {reminder.message !== '' && (
                 <Text style={text}>{reminder.message}</Text>
               )}
-              <Text style={muted}>
-                {reminder.address} · raio de {reminder.radius} m
-              </Text>
+              <Text style={muted}>{reminder.address}</Text>
             </Pressable>
             <Switch
               accessibilityLabel={`Ativar ${reminder.title}`}

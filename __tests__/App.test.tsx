@@ -25,7 +25,6 @@ jest.mock('../specs/NativeCheguei', () => ({
           address: 'Rua A, 10',
           latitude: 0,
           longitude: 0,
-          radius: 150,
           enabled: true,
           armed: false,
         },

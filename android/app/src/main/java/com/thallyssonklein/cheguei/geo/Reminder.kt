@@ -9,7 +9,6 @@ data class Reminder(
   val address: String,
   val latitude: Double,
   val longitude: Double,
-  val radius: Double,
   val enabled: Boolean,
   val armed: Boolean,
 ) {
@@ -21,7 +20,6 @@ data class Reminder(
       .put("address", address)
       .put("latitude", latitude)
       .put("longitude", longitude)
-      .put("radius", radius)
       .put("enabled", enabled)
       .put("armed", armed)
 
@@ -34,7 +32,6 @@ data class Reminder(
         address = json.getString("address"),
         latitude = json.getDouble("latitude"),
         longitude = json.getDouble("longitude"),
-        radius = json.getDouble("radius"),
         enabled = json.getBoolean("enabled"),
         armed = json.getBoolean("armed"),
       )

@@ -8,7 +8,6 @@ export type Reminder = {
   address: string;
   latitude: number;
   longitude: number;
-  radius: number; // metros
   enabled: boolean;
   armed: boolean; // true quando o Android aceitou a geofence
 };

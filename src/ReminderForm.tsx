@@ -12,8 +12,6 @@ import { requestLocation } from './permissions';
 import { styles, useColors } from './theme';
 import { Button } from './ui';
 
-const RADIUS_OPTIONS = [100, 150, 300, 500, 1000];
-
 type Props = {
   native: Spec;
   initial: Reminder | null;
@@ -25,7 +23,6 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
   const colors = useColors();
   const [title, setTitle] = useState(initial?.title ?? '');
   const [message, setMessage] = useState(initial?.message ?? '');
-  const [radius, setRadius] = useState(initial?.radius ?? 150);
   const [place, setPlace] = useState<Place | null>(initial);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Place[]>([]);
@@ -80,7 +77,6 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
       address: place.address,
       latitude: place.latitude,
       longitude: place.longitude,
-      radius,
       enabled: initial?.enabled ?? true,
       armed: false,
     });
@@ -122,6 +118,10 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
       />
 
       <Text style={[styles.heading, text]}>Endereço</Text>
+      <Text style={{ color: colors.muted }}>
+        O aviso dispara ao chegar no ponto escolhido. Para acertar o ponto, use
+        sua localização atual estando lá.
+      </Text>
       <TextInput
         style={input}
         placeholder="Rua, número, cidade"
@@ -170,18 +170,6 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
           </Text>
         </View>
       )}
-
-      <Text style={[styles.heading, text]}>Raio</Text>
-      <View style={styles.wrap}>
-        {RADIUS_OPTIONS.map(option => (
-          <Button
-            key={option}
-            label={`${option} m`}
-            primary={option === radius}
-            onPress={() => setRadius(option)}
-          />
-        ))}
-      </View>
 
       <Button
         label="Salvar"

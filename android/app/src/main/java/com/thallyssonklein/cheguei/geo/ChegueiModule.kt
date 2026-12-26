@@ -36,7 +36,6 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
         address = reminder.getString("address").orEmpty(),
         latitude = reminder.getDouble("latitude"),
         longitude = reminder.getDouble("longitude"),
-        radius = reminder.getDouble("radius"),
         enabled = reminder.getBoolean("enabled"),
         armed = false,
       )
@@ -154,7 +153,6 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
       putString("id", reminder.id)
       putString("title", reminder.title)
       putString("message", reminder.message)
-      putDouble("radius", reminder.radius)
       putBoolean("enabled", reminder.enabled)
       putBoolean("armed", reminder.armed)
     }

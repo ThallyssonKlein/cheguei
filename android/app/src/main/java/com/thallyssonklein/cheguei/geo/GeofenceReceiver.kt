@@ -21,12 +21,13 @@ class GeofenceReceiver : BroadcastReceiver() {
       return
     }
 
-    if (event.geofenceTransition != Geofence.GEOFENCE_TRANSITION_ENTER) return
-
-    event.triggeringGeofences.orEmpty().forEach { geofence ->
-      ReminderStore.find(context, geofence.requestId)
-        ?.takeIf { it.enabled }
-        ?.let { Notifications.show(context, it) }
+    val ids = event.triggeringGeofences.orEmpty().map { it.requestId }
+    when (event.geofenceTransition) {
+      Geofence.GEOFENCE_TRANSITION_ENTER -> {
+        val active = ids.filter { ReminderStore.find(context, it)?.enabled == true }
+        if (active.isNotEmpty()) ArrivalService.start(context, active)
+      }
+      Geofence.GEOFENCE_TRANSITION_EXIT -> ArrivalService.leave(ids)
     }
   }
 }
