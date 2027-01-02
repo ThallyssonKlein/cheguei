@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import org.json.JSONObject
 

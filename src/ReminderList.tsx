@@ -1,6 +1,6 @@
 import React from 'react';
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
-import type { Reminder } from '../specs/NativeCheguei';
+import type { Reminder } from '../specs/NativeArrived';
 import type { Step } from './permissions';
 import { styles, useColors } from './theme';
 import { Button } from './ui';
@@ -18,11 +18,11 @@ type Props = {
 
 function status(reminder: Reminder): string {
   if (!reminder.enabled) {
-    return 'Pausado';
+    return 'Paused';
   }
   return reminder.armed
-    ? 'Ativo: avisa quando você chegar ao local'
-    : 'Não está ativo. Confira as permissões e a localização.';
+    ? 'Active: alerts you when you get there'
+    : 'Not active. Check permissions and location.';
 }
 
 export function ReminderList(props: Props) {
@@ -40,10 +40,10 @@ export function ReminderList(props: Props) {
   ];
 
   const confirmDelete = (reminder: Reminder) =>
-    Alert.alert('Excluir aviso', `Excluir "${reminder.title}"?`, [
-      { text: 'Cancelar', style: 'cancel' },
+    Alert.alert('Delete reminder', `Delete "${reminder.title}"?`, [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: 'Excluir',
+        text: 'Delete',
         style: 'destructive',
         onPress: () => props.onDelete(reminder),
       },
@@ -51,7 +51,7 @@ export function ReminderList(props: Props) {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={[styles.title, text]}>Cheguei</Text>
+      <Text style={[styles.title, text]}>Arrived</Text>
 
       {step && (
         <View style={warning}>
@@ -69,12 +69,12 @@ export function ReminderList(props: Props) {
         </View>
       )}
 
-      <Button label="Novo aviso" onPress={props.onCreate} primary />
+      <Button label="New reminder" onPress={props.onCreate} primary />
 
       {reminders.length === 0 && (
         <Text style={muted}>
-          Nenhum aviso ainda. Crie um para ser notificado ao chegar num
-          endereço.
+          No reminders yet. Create one to be notified when you arrive at an
+          address.
         </Text>
       )}
 
@@ -92,17 +92,17 @@ export function ReminderList(props: Props) {
               <Text style={muted}>{reminder.address}</Text>
             </Pressable>
             <Switch
-              accessibilityLabel={`Ativar ${reminder.title}`}
+              accessibilityLabel={`Enable ${reminder.title}`}
               value={reminder.enabled}
               onValueChange={enabled => props.onToggle(reminder, enabled)}
             />
           </View>
           <Text style={muted}>{status(reminder)}</Text>
           <View style={styles.row}>
-            <Button label="Editar" onPress={() => props.onEdit(reminder)} />
+            <Button label="Edit" onPress={() => props.onEdit(reminder)} />
             <Pressable onPress={() => confirmDelete(reminder)}>
               <Text style={[styles.buttonText, { color: colors.danger }]}>
-                Excluir
+                Delete
               </Text>
             </Pressable>
           </View>

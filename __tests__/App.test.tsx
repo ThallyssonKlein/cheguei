@@ -12,7 +12,7 @@ jest.mock('../src/permissions', () => ({
   missingStep: jest.fn(() => Promise.resolve(null)),
 }));
 
-jest.mock('../specs/NativeCheguei', () => ({
+jest.mock('../specs/NativeArrived', () => ({
   __esModule: true,
   default: {
     sync: jest.fn(() => Promise.resolve()),
@@ -20,9 +20,9 @@ jest.mock('../specs/NativeCheguei', () => ({
       Promise.resolve([
         {
           id: '1',
-          title: 'Comprar pão',
+          title: 'Buy bread',
           message: '',
-          address: 'Rua A, 10',
+          address: '10 Main St',
           latitude: 0,
           longitude: 0,
           enabled: true,
@@ -33,7 +33,7 @@ jest.mock('../specs/NativeCheguei', () => ({
   },
 }));
 
-test('lista o aviso e não o mostra como ativo sem a geofence registrada', async () => {
+test('lists the reminder and does not show it as active without a registered geofence', async () => {
   let renderer!: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(async () => {
     renderer = ReactTestRenderer.create(<App />);
@@ -43,8 +43,8 @@ test('lista o aviso e não o mostra como ativo sem a geofence registrada', async
     .findAllByType(Text)
     .map(node => [node.props.children].flat().join(''));
 
-  expect(texts).toContain('Comprar pão');
+  expect(texts).toContain('Buy bread');
   expect(texts).toContain(
-    'Não está ativo. Confira as permissões e a localização.',
+    'Not active. Check permissions and location.',
   );
 });

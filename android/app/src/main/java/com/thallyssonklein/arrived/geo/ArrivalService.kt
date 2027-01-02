@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.annotation.SuppressLint
 import android.app.Service
@@ -18,8 +18,8 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 
 /**
- * Segunda etapa da chegada. A geofence só diz que a pessoa está por perto; este serviço
- * acompanha o GPS com alta precisão e avisa quando ela chega ao ponto escolhido.
+ * Second stage of arrival. The geofence only says the user is nearby; this service
+ * follows the GPS with high accuracy and alerts when they reach the chosen spot.
  */
 class ArrivalService : Service() {
   private val targets = mutableSetOf<String>()
@@ -42,7 +42,7 @@ class ArrivalService : Service() {
     running = this
   }
 
-  @SuppressLint("MissingPermission") // a geofence só é registrada com a permissão
+  @SuppressLint("MissingPermission") // the geofence is only registered with the permission
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     targets.addAll(intent?.getStringArrayListExtra(EXTRA_IDS).orEmpty())
     val reminders = targets.mapNotNull { ReminderStore.find(this, it) }
@@ -61,7 +61,7 @@ class ArrivalService : Service() {
         listening = true
       }
     } catch (error: Exception) {
-      Log.w("Cheguei", "Não foi possível acompanhar a chegada", error)
+      Log.w("Arrived", "Could not track the arrival", error)
       stopSelf()
       return START_NOT_STICKY
     }
@@ -79,7 +79,7 @@ class ArrivalService : Service() {
   }
 
   private fun check(location: Location) {
-    // Relê a cada posição: o aviso pode ter sido pausado, editado ou excluído.
+    // Re-read on every fix: the reminder may have been paused, edited or deleted.
     val pending = targets.mapNotNull { id -> ReminderStore.find(this, id)?.takeIf { it.enabled } }
     targets.retainAll(pending.map { it.id }.toSet())
 
@@ -107,9 +107,9 @@ class ArrivalService : Service() {
   }
 
   companion object {
-    /** Distância do ponto que conta como "cheguei"; menos que isso o GPS não garante. */
+    /** Distance from the spot that counts as "arrived"; GPS can't guarantee less than this. */
     private const val ARRIVAL_METERS = 30f
-    /** Ignora leituras com margem de erro maior que esta. */
+    /** Ignore readings with a larger error margin than this. */
     private const val MAX_ERROR_METERS = 30f
     private const val INTERVAL_MS = 3_000L
     private const val TIMEOUT_MS = 15 * 60_000L
@@ -129,11 +129,11 @@ class ArrivalService : Service() {
           context.startService(intent)
         }
       } catch (error: Exception) {
-        Log.w("Cheguei", "O Android não deixou acompanhar a chegada", error)
+        Log.w("Arrived", "Android did not allow tracking the arrival", error)
       }
     }
 
-    /** A pessoa se afastou sem chegar ao ponto. */
+    /** The user moved away without reaching the spot. */
     fun leave(ids: List<String>) {
       running?.let {
         it.targets.removeAll(ids.toSet())

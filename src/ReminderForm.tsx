@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import type { Place, Reminder, Spec } from '../specs/NativeCheguei';
+import type { Place, Reminder, Spec } from '../specs/NativeArrived';
 import { requestLocation } from './permissions';
 import { styles, useColors } from './theme';
 import { Button } from './ui';
@@ -50,7 +50,7 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
       setResults(found);
       if (found.length === 0) {
         setError(
-          'Nenhum endereço encontrado. Inclua número, bairro ou cidade.',
+          'No address found. Include the number, neighborhood or city.',
         );
       }
     });
@@ -59,7 +59,7 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
   const useCurrent = () =>
     run(async () => {
       if (!(await requestLocation())) {
-        setError('Sem permissão de localização precisa.');
+        setError('Precise location permission not granted.');
         return;
       }
       setPlace(await native.getCurrentPlace());
@@ -98,42 +98,42 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
       keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.title, text]}>
-        {initial ? 'Editar aviso' : 'Novo aviso'}
+        {initial ? 'Edit reminder' : 'New reminder'}
       </Text>
 
       <TextInput
         style={input}
-        placeholder="Título (ex.: Comprar pão)"
+        placeholder="Title (e.g. Buy bread)"
         placeholderTextColor={colors.muted}
         value={title}
         onChangeText={setTitle}
       />
       <TextInput
         style={input}
-        placeholder="Mensagem (opcional)"
+        placeholder="Message (optional)"
         placeholderTextColor={colors.muted}
         value={message}
         onChangeText={setMessage}
         multiline
       />
 
-      <Text style={[styles.heading, text]}>Endereço</Text>
+      <Text style={[styles.heading, text]}>Address</Text>
       <Text style={{ color: colors.muted }}>
-        O aviso dispara ao chegar no ponto escolhido. Para acertar o ponto, use
-        sua localização atual estando lá.
+        The reminder fires when you reach the chosen spot. To get the spot right,
+        use your current location while you're there.
       </Text>
       <TextInput
         style={input}
-        placeholder="Rua, número, cidade"
+        placeholder="Street, number, city"
         placeholderTextColor={colors.muted}
         value={query}
         onChangeText={setQuery}
         onSubmitEditing={search}
         returnKeyType="search"
       />
-      <Button label="Buscar endereço" onPress={search} disabled={loading} />
+      <Button label="Search address" onPress={search} disabled={loading} />
       <Button
-        label="Usar minha localização atual"
+        label="Use my current location"
         onPress={useCurrent}
         disabled={loading}
       />
@@ -163,7 +163,7 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
             { backgroundColor: colors.card, borderColor: colors.primary },
           ]}
         >
-          <Text style={[styles.heading, text]}>Local escolhido</Text>
+          <Text style={[styles.heading, text]}>Selected place</Text>
           <Text style={text}>{place.address}</Text>
           <Text style={{ color: colors.muted }}>
             {place.latitude.toFixed(5)}, {place.longitude.toFixed(5)}
@@ -172,12 +172,12 @@ export function ReminderForm({ native, initial, onSave, onCancel }: Props) {
       )}
 
       <Button
-        label="Salvar"
+        label="Save"
         onPress={save}
         primary
         disabled={!title.trim() || !place}
       />
-      <Button label="Cancelar" onPress={onCancel} />
+      <Button label="Cancel" onPress={onCancel} />
     </ScrollView>
   );
 }

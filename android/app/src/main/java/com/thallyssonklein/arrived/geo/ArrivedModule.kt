@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.annotation.SuppressLint
 import android.location.Address
@@ -11,12 +11,12 @@ import com.facebook.react.bridge.WritableMap
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.Task
-import com.thallyssonklein.cheguei.specs.NativeChegueiSpec
+import com.thallyssonklein.arrived.specs.NativeArrivedSpec
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.Executors
 
-class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(reactContext) {
+class ArrivedModule(reactContext: ReactApplicationContext) : NativeArrivedSpec(reactContext) {
   private val context = reactContext.applicationContext
   private val background = Executors.newSingleThreadExecutor()
 
@@ -45,14 +45,14 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
   override fun setReminderEnabled(id: String, enabled: Boolean, promise: Promise) {
     val reminder = ReminderStore.find(context, id)
     if (reminder == null) {
-      promise.reject("not_found", "Aviso não encontrado.")
+      promise.reject("not_found", "Reminder not found.")
       return
     }
     apply(reminder.copy(enabled = enabled, armed = false), promise)
   }
 
   override fun deleteReminder(id: String, promise: Promise) {
-    // Se a remoção no Android falhar, o receiver ignora IDs que não existem mais.
+    // If removal on Android fails, the receiver ignores IDs that no longer exist.
     Geofences.disarm(context, id)
     ReminderStore.remove(context, id)
     promise.resolve(null)
@@ -72,19 +72,19 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
         found.forEach { array.pushMap(toPlace(it.latitude, it.longitude, format(it))) }
         promise.resolve(array)
       } catch (error: Exception) {
-        promise.reject("geocoder", "Não foi possível buscar o endereço. Confira a internet.", error)
+        promise.reject("geocoder", "Could not search for the address. Check your internet connection.", error)
       }
     }
   }
 
-  @SuppressLint("MissingPermission") // a tela pede a permissão antes de chamar
+  @SuppressLint("MissingPermission") // the screen asks for the permission before calling
   override fun getCurrentPlace(promise: Promise) {
     LocationServices.getFusedLocationProviderClient(context)
       .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
-      .addOnFailureListener { promise.reject("location", "Não foi possível obter a localização.", it) }
+      .addOnFailureListener { promise.reject("location", "Could not get your location.", it) }
       .addOnSuccessListener { location ->
         if (location == null) {
-          promise.reject("location", "Não foi possível obter a localização. O GPS está ligado?")
+          promise.reject("location", "Could not get your location. Is GPS on?")
           return@addOnSuccessListener
         }
         background.execute {
@@ -95,7 +95,7 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
                 ?.firstOrNull()
                 ?.let { format(it) }
             } catch (error: Exception) {
-              null // sem internet: fica só com as coordenadas
+              null // no internet: keep only the coordinates
             }
           promise.resolve(
             toPlace(
@@ -118,7 +118,7 @@ class ChegueiModule(reactContext: ReactApplicationContext) : NativeChegueiSpec(r
     val otherActive =
       ReminderStore.all(context).count { it.enabled && it.id != reminder.id }
     if (reminder.enabled && otherActive >= Geofences.MAX_ACTIVE) {
-      promise.reject("limit", "O Android permite no máximo ${Geofences.MAX_ACTIVE} avisos ativos.")
+      promise.reject("limit", "Android allows at most ${Geofences.MAX_ACTIVE} active reminders.")
       return
     }
 

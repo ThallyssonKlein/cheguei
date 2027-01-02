@@ -1,14 +1,14 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.content.Context
 import org.json.JSONArray
 
 /**
- * Única fonte de verdade dos lembretes. Fica no lado nativo porque os receivers
- * precisam ler os dados quando o JavaScript não está rodando.
+ * Single source of truth for reminders. It lives on the native side because the receivers
+ * need to read the data when JavaScript isn't running.
  */
 object ReminderStore {
-  private const val PREFS = "cheguei"
+  private const val PREFS = "arrived"
   private const val KEY = "reminders"
 
   @Synchronized

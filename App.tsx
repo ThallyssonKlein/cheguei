@@ -8,7 +8,7 @@ import {
   useColorScheme,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import NativeCheguei, { type Reminder, type Spec } from './specs/NativeCheguei';
+import NativeArrived, { type Reminder, type Spec } from './specs/NativeArrived';
 import { missingStep, requestStep, type Step } from './src/permissions';
 import { ReminderForm } from './src/ReminderForm';
 import { ReminderList } from './src/ReminderList';
@@ -18,12 +18,12 @@ function Home({ native }: { native: Spec }) {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [step, setStep] = useState<Step | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // undefined: lista; null: aviso novo; Reminder: edição.
+  // undefined: list; null: new reminder; Reminder: editing.
   const [editing, setEditing] = useState<Reminder | null | undefined>(
     undefined,
   );
 
-  /** Executa uma ação nativa, mostra a falha (se houver) e recarrega a lista. */
+  /** Runs a native action, shows the failure (if any) and reloads the list. */
   const run = useCallback(
     async (task: () => Promise<void>) => {
       try {
@@ -39,7 +39,7 @@ function Home({ native }: { native: Spec }) {
   );
 
   useEffect(() => {
-    // Ao abrir, registra tudo de novo; ao voltar ao app, só o que falhou antes.
+    // On launch, register everything again; on return, only what failed before.
     run(() => native.sync(true));
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') {
@@ -111,12 +111,12 @@ export default function App() {
         style={[styles.flex, { backgroundColor: colors.background }]}
       >
         <KeyboardAvoidingView style={styles.flex} behavior="padding">
-          {NativeCheguei ? (
-            <Home native={NativeCheguei} />
+          {NativeArrived ? (
+            <Home native={NativeArrived} />
           ) : (
             <Text style={[styles.content, { color: colors.text }]}>
-              O Cheguei ainda não funciona nesta plataforma. Por enquanto, só
-              Android.
+              Arrived doesn't work on this platform yet. For now, it's Android
+              only.
             </Text>
           )}
         </KeyboardAvoidingView>

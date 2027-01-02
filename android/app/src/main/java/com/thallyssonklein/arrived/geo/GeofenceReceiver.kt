@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -13,8 +13,8 @@ class GeofenceReceiver : BroadcastReceiver() {
     val event = GeofencingEvent.fromIntent(intent) ?: return
 
     if (event.hasError()) {
-      Log.w("Cheguei", "Erro de geofence: ${event.errorCode}")
-      // Localização desligada: o Android descarta as geofences registradas.
+      Log.w("Arrived", "Geofence error: ${event.errorCode}")
+      // Location turned off: Android drops the registered geofences.
       if (event.errorCode == GeofenceStatusCodes.GEOFENCE_NOT_AVAILABLE) {
         ReminderStore.setArmed(context, ReminderStore.all(context).map { it.id }, false)
       }

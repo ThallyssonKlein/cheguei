@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -17,12 +17,12 @@ import com.google.android.gms.tasks.Tasks
 
 object Geofences {
   /**
-   * Raio que acorda o app. Não é onde o aviso dispara (ver ArrivalService): é grande para
-   * o Android detectar a aproximação mesmo com poucas leituras em segundo plano.
+   * Radius that wakes the app. It is not where the reminder fires (see ArrivalService): it's
+   * large so Android detects the approach even with few background readings.
    */
   private const val APPROACH_METERS = 200f
 
-  /** Limite do Android por aplicativo. */
+  /** Android's per-app limit. */
   const val MAX_ACTIVE = 100
 
   fun hasPermission(context: Context): Boolean {
@@ -34,8 +34,8 @@ object Geofences {
         granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION))
   }
 
-  /** Registra (ou substitui) as geofences e grava em `armed` o resultado. */
-  @SuppressLint("MissingPermission") // conferida em hasPermission
+  /** Registers (or replaces) the geofences and stores the result in `armed`. */
+  @SuppressLint("MissingPermission") // checked in hasPermission
   fun arm(context: Context, reminders: List<Reminder>): Task<Void> {
     if (reminders.isEmpty()) return Tasks.forResult(null)
     val ids = reminders.map { it.id }
@@ -43,7 +43,7 @@ object Geofences {
     if (!hasPermission(context)) {
       ReminderStore.setArmed(context, ids, false)
       return Tasks.forException(
-        IllegalStateException("Falta permitir a localização o tempo todo."),
+        IllegalStateException("Location must be allowed all the time."),
       )
     }
 
@@ -58,7 +58,7 @@ object Geofences {
           )
           .build()
       }
-    // Sem gatilho inicial: só avisa quando a pessoa chega, não se ela já está lá.
+    // No initial trigger: only alert when the user arrives, not if they're already there.
     val request = GeofencingRequest.Builder().setInitialTrigger(0).addGeofences(geofences).build()
 
     return LocationServices.getGeofencingClient(context)
@@ -74,13 +74,13 @@ object Geofences {
     if (error is ApiException &&
       error.statusCode == GeofenceStatusCodes.GEOFENCE_NOT_AVAILABLE
     ) {
-      "Ligue a localização do aparelho e a precisão de localização do Google."
+      "Turn on device location and Google Location Accuracy."
     } else {
-      error.message ?: "Não foi possível ativar o aviso."
+      error.message ?: "Could not activate the reminder."
     }
 
   private fun pendingIntent(context: Context): PendingIntent {
-    // Precisa ser mutável: o Play Services preenche o evento dentro do Intent.
+    // Must be mutable: Play Services fills the event into the Intent.
     val mutable =
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
     return PendingIntent.getBroadcast(

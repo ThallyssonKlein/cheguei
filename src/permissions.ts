@@ -15,12 +15,12 @@ export type Step = {
 
 const version = Number(Platform.Version);
 
-// A ordem importa: o Android só aceita pedir "o tempo todo" depois da localização precisa.
+// Order matters: Android only lets you ask for "all the time" after precise location.
 const STEPS: Step[] = [
   {
     explanation:
-      'Para saber quando você chega, o app precisa da sua localização precisa.',
-    action: 'Permitir localização',
+      'To know when you arrive, the app needs your precise location.',
+    action: 'Allow location',
     permissions: [
       PERMISSIONS.ACCESS_FINE_LOCATION,
       PERMISSIONS.ACCESS_COARSE_LOCATION,
@@ -30,8 +30,8 @@ const STEPS: Step[] = [
     ? [
         {
           explanation:
-            'Para avisar com o app fechado, escolha "Permitir o tempo todo" na próxima tela.',
-          action: 'Permitir o tempo todo',
+            'To alert you while the app is closed, choose "Allow all the time" on the next screen.',
+          action: 'Allow all the time',
           permissions: [PERMISSIONS.ACCESS_BACKGROUND_LOCATION],
         },
       ]
@@ -39,18 +39,18 @@ const STEPS: Step[] = [
   ...(version >= 33
     ? [
         {
-          explanation: 'Permita notificações para receber os avisos.',
-          action: 'Permitir notificações',
+          explanation: 'Allow notifications to receive your reminders.',
+          action: 'Allow notifications',
           permissions: [PERMISSIONS.POST_NOTIFICATIONS],
         },
       ]
     : []),
 ];
 
-/** Primeiro passo que ainda falta, ou null se está tudo liberado. */
+/** First step still missing, or null if everything is granted. */
 export async function missingStep(): Promise<Step | null> {
   for (const step of STEPS) {
-    // O primeiro item de cada passo é o obrigatório.
+    // The first item of each step is the required one.
     if (!(await PermissionsAndroid.check(step.permissions[0]))) {
       return step;
     }

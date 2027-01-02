@@ -2,14 +2,14 @@ import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
 export type Reminder = {
-  id: string; // vazio ao criar
+  id: string; // empty when creating
   title: string;
   message: string;
   address: string;
   latitude: number;
   longitude: number;
   enabled: boolean;
-  armed: boolean; // true quando o Android aceitou a geofence
+  armed: boolean; // true once Android has accepted the geofence
 };
 
 export type Place = {
@@ -28,5 +28,5 @@ export interface Spec extends TurboModule {
   getCurrentPlace(): Promise<Place>;
 }
 
-// null no iOS, onde o módulo ainda não foi implementado.
-export default TurboModuleRegistry.get<Spec>('Cheguei');
+// null on iOS, where the module isn't implemented yet.
+export default TurboModuleRegistry.get<Spec>('Arrived');

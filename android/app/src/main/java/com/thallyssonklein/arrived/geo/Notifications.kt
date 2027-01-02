@@ -1,4 +1,4 @@
-package com.thallyssonklein.cheguei.geo
+package com.thallyssonklein.arrived.geo
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -6,14 +6,14 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
-import com.thallyssonklein.cheguei.R
+import com.thallyssonklein.arrived.R
 
 object Notifications {
-  private const val CHANNEL = "chegada"
+  private const val CHANNEL = "arrival"
 
-  private const val TRACKING_CHANNEL = "rastreio"
+  private const val TRACKING_CHANNEL = "tracking"
 
-  /** Aviso discreto, obrigatório enquanto o ArrivalService acompanha o GPS. */
+  /** Quiet notification, required while ArrivalService follows the GPS. */
   fun tracking(context: Context, reminders: List<Reminder>): Notification {
     val builder =
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -22,7 +22,7 @@ object Notifications {
           .createNotificationChannel(
             NotificationChannel(
               TRACKING_CHANNEL,
-              "Conferindo a chegada",
+              "Checking arrival",
               NotificationManager.IMPORTANCE_LOW,
             ),
           )
@@ -33,8 +33,8 @@ object Notifications {
 
     return builder
       .setSmallIcon(R.drawable.ic_notification)
-      .setContentTitle("Você está perto")
-      .setContentText("Conferindo a chegada: ${reminders.joinToString { it.title }}")
+      .setContentTitle("You're close")
+      .setContentText("Checking arrival: ${reminders.joinToString { it.title }}")
       .setOngoing(true)
       .build()
   }
@@ -45,7 +45,7 @@ object Notifications {
     val builder =
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         manager.createNotificationChannel(
-          NotificationChannel(CHANNEL, "Avisos de chegada", NotificationManager.IMPORTANCE_HIGH),
+          NotificationChannel(CHANNEL, "Arrival reminders", NotificationManager.IMPORTANCE_HIGH),
         )
         Notification.Builder(context, CHANNEL)
       } else {
@@ -61,7 +61,7 @@ object Notifications {
         PendingIntent.FLAG_IMMUTABLE,
       )
 
-    val text = reminder.message.ifBlank { "Você chegou: ${reminder.address}" }
+    val text = reminder.message.ifBlank { "You've arrived: ${reminder.address}" }
 
     manager.notify(
       reminder.id.hashCode(),

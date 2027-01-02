@@ -1,83 +1,83 @@
-# Cheguei
+# Arrived
 
-Avisos que disparam quando você chega num endereço. Cada aviso tem título, mensagem e endereço. Quando o GPS detecta a chegada ao local, o celular mostra uma notificação, mesmo com o app fechado.
+Reminders that fire when you arrive at an address. Each reminder has a title, a message and an address. When GPS detects that you've reached the place, your phone shows a notification, even with the app closed.
 
-Feito em React Native (sem Expo), com um módulo nativo próprio em Kotlin.
+Built with React Native (no Expo), with a custom native module in Kotlin.
 
-> **Só Android por enquanto.** O iOS não foi implementado nem compilado; o código só prevê uma mensagem de plataforma não suportada.
+> **Android only for now.** iOS has not been implemented or compiled; the code only provides an unsupported-platform message.
 
-## Telas
+## Screens
 
-Capturas no emulador (Android 14), com dados fictícios.
+Screenshots from the emulator (Android 14), with made-up data.
 
-| Primeira abertura | Busca de endereço | Local escolhido | Lista de avisos |
+| First launch | Address search | Selected place | Reminder list |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/01-inicio.png" width="200" alt="Tela inicial pedindo a permissão de localização"> | <img src="docs/screenshots/02-busca.png" width="200" alt="Formulário de novo aviso com o resultado da busca de endereço"> | <img src="docs/screenshots/03-local-escolhido.png" width="200" alt="Formulário com o local escolhido e as coordenadas"> | <img src="docs/screenshots/04-lista.png" width="200" alt="Lista com um aviso ativo e um pausado"> |
+| <img src="docs/screenshots/01-home.png" width="200" alt="Home screen asking for location permission"> | <img src="docs/screenshots/02-search.png" width="200" alt="New reminder form with an address search result"> | <img src="docs/screenshots/03-selected-place.png" width="200" alt="Form with the selected place and its coordinates"> | <img src="docs/screenshots/04-list.png" width="200" alt="List with one active and one paused reminder"> |
 
-Ao se aproximar do local:
+As you get close to the place:
 
-<img src="docs/screenshots/05-notificacao-perto.png" width="420" alt="Notificação Você está perto, conferindo a chegada">
+<img src="docs/screenshots/05-notification-nearby.png" width="420" alt="You're close notification, checking arrival">
 
-Ao chegar:
+When you arrive:
 
-<img src="docs/screenshots/06-notificacao-chegada.png" width="420" alt="Notificação de chegada com o título e a mensagem do aviso">
+<img src="docs/screenshots/06-notification-arrival.png" width="420" alt="Arrival notification with the reminder's title and message">
 
-## Como funciona
+## How it works
 
-- A detecção tem duas etapas:
-  1. O geofencing do próprio Android (`GeofencingClient`) acorda o app a cerca de 200 m do local. Até aí o app não rastreia nada.
-  2. Um serviço em primeiro plano acompanha o GPS com alta precisão e avisa quando você está a até 30 m do ponto. Enquanto isso, aparece uma notificação discreta "Você está perto".
-- A notificação é local, criada no aparelho. Não há servidor nem serviço de push.
-- A busca de endereço usa o `Geocoder` do Android, sem chave de API.
-- Os avisos ficam só no aparelho.
-- As geofences são registradas de novo ao reiniciar o celular e ao atualizar o app.
+- Detection has two stages:
+  1. Android's own geofencing (`GeofencingClient`) wakes the app about 200 m from the place. Until then the app tracks nothing.
+  2. A foreground service follows the GPS with high accuracy and alerts you when you're within 30 m of the spot. Meanwhile, a quiet "You're close" notification is shown.
+- The notification is local, created on the device. There's no server or push service.
+- Address search uses Android's `Geocoder`, with no API key.
+- Reminders stay on the device only.
+- Geofences are registered again when the phone restarts and when the app is updated.
 
-## Rodando
+## Running
 
-Requisitos: Node 22.11+, JDK 17, Android SDK e um aparelho ou emulador com Google Play Services.
+Requirements: Node 22.11+, JDK 17, Android SDK and a device or emulator with Google Play Services.
 
 ```sh
 npm install
-npm start          # Metro, em um terminal
-npm run android    # em outro
+npm start          # Metro, in one terminal
+npm run android    # in another
 ```
 
-APK release para instalar no celular (assinado com a chave de debug, serve para uso próprio e não para a Play Store):
+Release APK to install on your phone (signed with the debug key: fine for personal use, not for the Play Store):
 
 ```sh
 cd android && ./gradlew assembleRelease
 # android/app/build/outputs/apk/release/app-release.apk
 ```
 
-## Permissões
+## Permissions
 
-O app pede, em etapas:
+The app asks, in steps:
 
-1. Localização precisa.
-2. Localização **o tempo todo**, para avisar com o app fechado.
-3. Notificações (Android 13+).
+1. Precise location.
+2. Location **all the time**, to alert you with the app closed.
+3. Notifications (Android 13+).
 
-## Limitações
+## Limitations
 
-- "No local" significa até cerca de 30 m: o GPS não garante mais que isso. Dentro de prédios, onde o erro é maior, o aviso pode não disparar.
-- O ponto de um endereço digitado vem do `Geocoder` e pode não cair na porta. "Usar minha localização atual", estando no local, é mais preciso.
-- Você precisa vir de fora dos 200 m. Se já estiver nessa área ao criar o aviso, ou ficar nela por mais de 15 minutos sem chegar ao ponto, o aviso só dispara depois de sair e voltar.
-- O Android pode demorar alguns minutos para perceber a aproximação. Quem só passa pelo local pode não ser avisado.
-- Depois de reiniciar o celular, os avisos só voltam após o primeiro desbloqueio de tela.
-- Máximo de 100 avisos ativos (limite do Android).
-- Desligar a localização do aparelho ou forçar a parada do app remove as geofences. Depois disso, abra o Cheguei; para garantir, desligue e ligue a chave de cada aviso.
-- Alguns fabricantes restringem apps em segundo plano. Se os avisos falharem, libere o app da otimização de bateria.
+- "At the place" means within about 30 m: GPS can't guarantee better than that. Inside buildings, where the error is larger, the reminder may not fire.
+- The point for a typed address comes from `Geocoder` and may not land on the door. "Use my current location", while you're there, is more accurate.
+- You have to come from outside the 200 m radius. If you're already inside it when you create the reminder, or stay inside for more than 15 minutes without reaching the spot, the reminder only fires after you leave and come back.
+- Android may take a few minutes to notice you're approaching. If you only pass by, you may not be alerted.
+- After a phone restart, reminders only come back after the first screen unlock.
+- At most 100 active reminders (Android's limit).
+- Turning off device location or force-stopping the app removes the geofences. Afterwards, open Arrived; to be sure, switch each reminder off and on again.
+- Some manufacturers restrict background apps. If reminders fail, exempt the app from battery optimization.
 
-## Testando no emulador
+## Testing on the emulator
 
-O emulador só lê o GPS simulado se algum app estiver pedindo localização. Deixe o Google Maps aberto, posicione longe do endereço e depois mova até ele (a longitude vem primeiro):
+The emulator only reads the simulated GPS while some app is requesting location. Keep Google Maps open, set a position far from the address and then move to it (longitude comes first):
 
 ```sh
 adb emu geo fix -46.6339 -23.5503
 adb emu geo fix -46.6559 -23.5614
 ```
 
-## Verificações
+## Checks
 
 ```sh
 npx tsc --noEmit
@@ -85,14 +85,14 @@ npm run lint
 npm test
 ```
 
-## Estrutura
+## Layout
 
-| Caminho | Conteúdo |
+| Path | Contents |
 | --- | --- |
-| `App.tsx`, `src/` | Telas e permissões |
-| `specs/NativeCheguei.ts` | Contrato do módulo nativo |
-| `android/app/src/main/java/com/thallyssonklein/cheguei/geo/` | Geofencing, rastreio da chegada, armazenamento e notificações |
+| `App.tsx`, `src/` | Screens and permissions |
+| `specs/NativeArrived.ts` | Native module contract |
+| `android/app/src/main/java/com/thallyssonklein/arrived/geo/` | Geofencing, arrival tracking, storage and notifications |
 
-## Licença
+## License
 
 [MIT](LICENSE)

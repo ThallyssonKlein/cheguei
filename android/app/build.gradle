@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.thallyssonklein.cheguei"
+    namespace "com.thallyssonklein.arrived"
     defaultConfig {
-        applicationId "com.thallyssonklein.cheguei"
+        applicationId "com.thallyssonklein.arrived"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
